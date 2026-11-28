@@ -16,7 +16,7 @@ package:pubviz/pubviz.dart:
     toJson (method: Map<String, dynamic> Function())
     toString (method: String Function())
   VizPackage (class extends Object implements Comparable<VizPackage>):
-    new (constructor: VizPackage Function(String, Version?, Set<Dependency>, Version?, {bool isPrimary, bool isPublishToNone, bool onlyDev}))
+    new (constructor: VizPackage Function(String, Version?, Set<Dependency>, Version?, {bool isPrimary = false, bool isPublishToNone = false, bool onlyDev = true}))
     fromJson (constructor: VizPackage Function(Map<String, dynamic>))
     dependencies (getter: Set<Dependency>)
     hashCode (getter: int)
@@ -33,8 +33,8 @@ package:pubviz/pubviz.dart:
     toString (method: String Function())
     withDependencies (method: VizPackage Function(Set<Dependency>))
   VizRoot (class extends Object):
-    assemble (static method: VizRoot Function(String, Map<String, VizPackage>, {bool flagOutdated, Iterable<String>? ignorePackages, bool isWorkspace}))
-    new (constructor: VizRoot Function(String, Map<String, VizPackage>, {bool isWorkspace}))
+    assemble (static method: VizRoot Function(String, Map<String, VizPackage>, {bool flagOutdated = false, Iterable<String>? ignorePackages, bool isWorkspace = false}))
+    new (constructor: VizRoot Function(String, Map<String, VizPackage>, {bool isWorkspace = false}))
     fromJson (constructor: VizRoot Function(Map<String, dynamic>))
     hasDevDependencies (getter: bool)
     hasIsolatedPackages (getter: bool)
@@ -43,10 +43,10 @@ package:pubviz/pubviz.dart:
     packages (getter: Map<String, VizPackage>)
     root (getter: VizPackage)
     rootPackageName (getter: String)
-    filter (method: VizRoot Function({bool excludeDev, bool hideIsolated, Iterable<String> ignorePackages, bool onlyOutdated, bool onlyWorkspace}))
+    filter (method: VizRoot Function({bool excludeDev = false, bool hideIsolated = false, Iterable<String> ignorePackages = [], bool onlyOutdated = false, bool onlyWorkspace = false}))
     toJson (method: Map<String, dynamic> Function())
   VizRootExt (extension on VizRoot):
-    toDot (method: String Function({Iterable<String> ignorePackages}))
+    toDot (method: String Function({Iterable<String> ignorePackages = []}))
 dart:core:
   Comparable (referenced)
   Iterable (referenced)
@@ -56,7 +56,7 @@ dart:core:
   String (referenced)
   bool (referenced)
   int (referenced)
-package:pub_semver/src/version.dart:
+package:pub_semver/src/version.dart (^2.1.4):
   Version (referenced)
-package:pub_semver/src/version_constraint.dart:
+package:pub_semver/src/version_constraint.dart (^2.1.4):
   VersionConstraint (referenced)
